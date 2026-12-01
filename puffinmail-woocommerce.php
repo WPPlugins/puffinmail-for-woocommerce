@@ -2,7 +2,7 @@
 /**
  * Plugin Name:          PuffinMail for WooCommerce
  * Description:          Syncs your WooCommerce customers, orders and carts to PuffinMail for newsletters, abandoned-cart emails and automations.
- * Version:              0.3.0
+ * Version:              0.3.1
  * Author:               PuffinMail
  * Author URI:           https://puffinmail.co
  * License:              GPL-2.0-or-later
@@ -13,12 +13,12 @@
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
  * WC requires at least: 8.0
- * WC tested up to:      11.2
+ * WC tested up to:      11.3
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PUFFINMAIL_VERSION', '0.3.0' );
+define( 'PUFFINMAIL_VERSION', '0.3.1' );
 define( 'PUFFINMAIL_FILE', __FILE__ );
 define( 'PUFFINMAIL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PUFFINMAIL_URL', plugin_dir_url( __FILE__ ) );

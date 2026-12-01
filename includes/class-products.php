@@ -21,11 +21,9 @@ final class Products {
 		add_action( 'untrashed_post', array( __CLASS__, 'changed' ) );
 		add_action( self::HOOK, array( __CLASS__, 'step' ) );
 
-		// Stores connected before catalogue sync existed send their catalogue once.
-		$state = get_option( self::OPTION, array() );
-		if ( empty( $state['status'] ) && function_exists( 'as_enqueue_async_action' ) ) {
-			self::start();
-		}
+		// The first sync starts once Action Scheduler is ready: the plugin boots on plugins_loaded, and jobs queued
+		// before then are dropped.
+		add_action( 'action_scheduler_init', array( __CLASS__, 'maybe_start' ) );
 	}
 
 	/** Queues the product (or its removal, if it's no longer published). */
@@ -50,6 +48,19 @@ final class Products {
 			$payload            = Mapper::product( $product );
 			$payload['deleted'] = true;
 			Queue::product( $payload );
+		}
+	}
+
+	/**
+	 * Stores connected before catalogue sync existed send their catalogue once. A sync marked as running without a job (0.3.0 and
+	 * earlier queued it too early) carries on where it stopped.
+	 */
+	public static function maybe_start(): void {
+		$state = self::state();
+		if ( empty( $state['status'] ) ) {
+			self::start();
+		} elseif ( 'running' === $state['status'] && ! as_has_scheduled_action( self::HOOK, array(), Queue::GROUP ) ) {
+			as_enqueue_async_action( self::HOOK, array(), Queue::GROUP );
 		}
 	}
 

@@ -2,11 +2,11 @@
 Contributors: puffinmail
 Tags: email marketing, newsletter, abandoned cart, woocommerce, automation
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 8.0
-WC tested up to: 11.2
-Stable tag: 0.3.0
+WC tested up to: 11.3
+Stable tag: 0.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,10 @@ Name, email address, billing address, phone, order history and, for abandoned ca
 5. Your customers and subscribers, synced from WooCommerce.
 
 == Changelog ==
+
+= 0.3.1 =
+* Tested with WordPress 7.2 and WooCommerce 11.3.
+* Fixed: the first sync of your discount codes and products could be dropped before it started. Stores where it never ran send them now.
 
 = 0.3.0 =
 * Your discount codes are sent to PuffinMail, so its signup forms (like spin to win) and emails can offer your real codes and warn about expired or used-up ones. Codes made for one customer are never sent.
